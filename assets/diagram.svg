@@ -1,0 +1,48 @@
+<svg viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+  <title id="t">What the lean-s3 proofs cover</title>
+  <desc id="d">Your app calls lean-s3. The compiled GET and PUT code of lean-s3 is proved in Lean 4. It relies on libcurl, libc, the JVM, HACL* and Amazon S3, which are trusted.</desc>
+  <defs>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E4D3A8"/>
+      <stop offset="35%" stop-color="#F8F0DC"/>
+      <stop offset="100%" stop-color="#D9C492"/>
+    </linearGradient>
+  </defs>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1a2b4a; text-anchor: middle }
+    .line { stroke: #1a2b4a; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
+    .name { font-size: 23px; font-weight: 700 }
+    .part { font-size: 19px }
+    .tag  { font-size: 15px; font-weight: 700; letter-spacing: 1.5px }
+    .on   { fill: #ffffff }
+    .app  { fill: none }
+    @media (prefers-color-scheme: dark) {
+      .line { stroke: #7d9bd1 }
+      .apptext { fill: #dce6f7 }
+    }
+  </style>
+
+  <!-- Your app -->
+  <rect class="line app" x="260" y="12" width="240" height="56" rx="14"/>
+  <text class="name apptext" x="380" y="48">Your app</text>
+  <path class="line" fill="none" d="M 380,68 V 104 M 371,95 L 380,104 L 389,95"/>
+
+  <!-- lean-s3: proved -->
+  <rect class="line" x="80" y="110" width="600" height="176" rx="18" fill="#2f5fb3"/>
+  <text class="name on" x="380" y="150">lean-s3, compiled x86-64</text>
+  <text class="part on" x="380" y="186">GET · PUT · request signing · URLs</text>
+  <text class="part on" x="380" y="213">credentials · connection pool</text>
+  <rect x="265" y="233" width="230" height="34" rx="17" fill="#F8F0DC"/>
+  <text class="tag" x="380" y="255">✓ PROVED IN LEAN 4</text>
+  <path class="line" fill="none" d="M 380,286 V 322 M 371,313 L 380,322 L 389,313"/>
+
+  <!-- Trusted -->
+  <rect class="line" x="80" y="328" width="600" height="76" rx="18" fill="url(#cream)"/>
+  <text class="name" x="380" y="360">libcurl · libc · JVM · HACL*</text>
+  <text class="tag" x="380" y="387">TRUSTED</text>
+  <path class="line" fill="none" d="M 380,404 V 428 M 371,419 L 380,428 L 389,419"/>
+
+  <rect class="line" x="80" y="434" width="600" height="76" rx="18" fill="url(#cream)"/>
+  <text class="name" x="380" y="466">Amazon S3</text>
+  <text class="tag" x="380" y="493">TRUSTED</text>
+</svg>

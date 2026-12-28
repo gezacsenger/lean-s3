@@ -1,0 +1,32 @@
+<svg viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="lean-s3 logo: a bucket with a slim waist">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E4D3A8"/>
+      <stop offset="35%" stop-color="#F8F0DC"/>
+      <stop offset="100%" stop-color="#D9C492"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .line { stroke: #1a2b4a; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round }
+    @media (prefers-color-scheme: dark) { .line { stroke: #7d9bd1 } }
+  </style>
+
+  <!-- Body: wide rim, slim waist, base wider than the waist but narrower than the rim -->
+  <path class="line" fill="url(#body)"
+        d="M 32,84 C 40,120 63,140 63,174 C 63,196 57,212 55,234
+           A 55,11 0 0 0 165,234
+           C 163,212 157,196 157,174 C 157,140 180,120 188,84 Z"/>
+
+  <!-- Belt around the waist -->
+  <path class="line" fill="#4a7fd4"
+        d="M 62.5,166 A 47.5,9 0 0 0 157.5,166 L 157,182 A 47,9 0 0 1 63,182 Z"/>
+
+  <!-- Rim and the dark inside -->
+  <ellipse class="line" cx="110" cy="84" rx="78" ry="17" fill="#F8F0DC"/>
+  <ellipse cx="110" cy="85" rx="67" ry="10.5" fill="#2a3a5a"/>
+
+  <!-- Handle, hooked to an ear on each side -->
+  <path class="line" fill="none" d="M 32,88 C 30,-10 190,-10 188,88"/>
+  <circle class="line" cx="32" cy="90" r="6" fill="#F8F0DC"/>
+  <circle class="line" cx="188" cy="90" r="6" fill="#F8F0DC"/>
+</svg>

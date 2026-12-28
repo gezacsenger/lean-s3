@@ -1,0 +1,7 @@
+.lake/
+build/
+.DS_Store
+target/
+csrc/*.o
+jni/build/
+jni/native/*.o

@@ -1,0 +1,8 @@
+# kraken/pin.sh toolchain lock — re-pinning on a different one
+# changes the .S bytes and every refinement proof is re-checked.
+uname:     Linux 7.0.14-linuxkit x86_64
+cc:        gcc
+cc_ver:    gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)
+objdump:   /usr/bin/objdump
+objdump_v: GNU objdump version 2.41-50.amzn2023.0.5
+cflags:    -O1 -fno-asynchronous-unwind-tables -g0 -fvisibility=hidden -DNDEBUG

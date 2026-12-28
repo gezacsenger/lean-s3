@@ -1,0 +1,75 @@
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  proofs:
+    name: Proofs about the compiled code
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: properties/.lake/packages
+          key: kraken-${{ hashFiles('properties/lean-toolchain', 'properties/lake-manifest.json') }}
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: lake build
+        working-directory: properties
+        # The first two need 4 GB each, so not at the same time.
+        run: |
+          lake build LeanS3Kraken.Spec.UriEncode
+          lake build LeanS3Kraken.Spec.SignRequestTest
+          lake build
+      - name: No axioms but Lean's own
+        run: properties/check_axioms.sh
+      - name: The proofs are about the pinned code
+        run: python3 kraken/check_literals.py
+
+  pin:
+    name: The C compiles to the pinned code
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t lean-s3-pin -f kraken/pin.Dockerfile kraken
+      - run: docker run --rm -v "$PWD:/w" -w /w lean-s3-pin kraken/pin.sh
+      - name: Compare with the pin
+        run: |
+          # toolchain.lock records the kernel, which differs here.
+          git checkout -- kraken/pinned/toolchain.lock
+          git add -N kraken/pinned
+          git diff --exit-code --stat -- kraken/pinned
+
+  java:
+    name: Java tests with the pinned library
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t lean-s3-pin -f kraken/pin.Dockerfile kraken
+      - name: Build the library
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w lean-s3-pin kraken/pin.sh
+          # The container's files belong to root.
+          sudo install -D -m 755 target/pin/liblean_s3.so target/release/liblean_s3.so
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+      - run: gradle --no-daemon test jar shadowJar
+        working-directory: jni
+      - name: No native test was skipped, and both jars have the library
+        run: python3 jni/check_build.py
